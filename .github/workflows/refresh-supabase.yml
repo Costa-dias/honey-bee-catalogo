@@ -1,0 +1,38 @@
+name: Refresh Supabase JS security update
+on:
+  push:
+    branches:
+      - security/supabase-js-2.120.0-20261201
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: security/supabase-js-2.120.0-20261201
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.22.3
+          cache: npm
+      - name: Update Supabase JS and regenerate lockfile
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('package.json','utf8')); p.dependencies['@supabase/supabase-js']='2.120.0'; fs.writeFileSync('package.json', JSON.stringify(p,null,2)+'\\n');"
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install and validate
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --audit-level=high
+          npm run lint --if-present
+          npm run typecheck --if-present
+          npm test --if-present
+          npm run build --if-present
+      - name: Commit regenerated manifests
+        run: |
+          rm .github/workflows/refresh-supabase.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore(deps): update Supabase JS to 2.120.0"
+          git push origin security/supabase-js-2.120.0-20261201
