@@ -1,6 +1,6 @@
 # Honey Bee — catálogo e orçamento de cestas
 
-**Versão 2.0.2 · atualizado em 31/10/2026**
+**Versão 2.0.2 · documentação revisada em 22/12/2026**
 
 Mudança de página estática para aplicação React/TypeScript com catálogo dinâmico, administração autenticada, estoque e orçamento revisável no WhatsApp.
 
@@ -45,3 +45,8 @@ Os testes do orçamento cobrem subtotal, referência, quantidade e data inválid
 
 
 [Relatório detalhado da manutenção](docs/ATUALIZACOES_2026-10-30.md).
+
+
+## Manutenção de segurança — 20/12/2026
+
+A dependência transitiva `semver` foi fixada na versão corrigida 6.3.2, com lockfile atualizado. O deploy estático no Render foi concluído com status `live`. A versão funcional do catálogo permanece 2.0.2; esta manutenção não altera catálogo, estoque ou regras comerciais.
